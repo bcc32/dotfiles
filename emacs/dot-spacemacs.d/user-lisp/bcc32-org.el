@@ -296,7 +296,7 @@ This command is intended to be used so that the contents can be attached
 to another node instead of inline in the org file."
   (interactive "FFile name:")
   (let ((elt (org-element-at-point)))
-    (unless (org-element-type-p elt 'example-block)
+    (unless (org-element-type-p elt '(example-block src-block))
       (user-error "No example block at point"))
     (let ((content (org-element-property :value elt nil 'force)))
       (cl-assert (not (file-exists-p file)))
