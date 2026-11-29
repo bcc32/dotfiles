@@ -928,7 +928,6 @@ This function is called at the very end of Spacemacs initialization."
    '(counsel-org-goto-all-outline-path-prefix 'buffer-name)
    '(diary-nongregorian-marking-hook '(diary-chinese-mark-entries))
    '(diff-switches '("-u" "-r"))
-   '(dired-async-skip-fast t)
    '(dired-auto-revert-buffer t)
    '(dired-omit-verbose nil)
    '(dired-recursive-copies 'always)
