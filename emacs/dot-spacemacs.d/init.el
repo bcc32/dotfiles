@@ -1204,7 +1204,6 @@ This function is called at the very end of Spacemacs initialization."
    '(typescript-indent-level 2)
    '(undelete-frame-mode t)
    '(undo-no-redo t)
-   '(undo-tree-auto-save-history nil)
    '(use-package-compute-statistics t)
    '(user-mail-address "z@bcc32.com")
    '(vc-allow-async-diff t)
