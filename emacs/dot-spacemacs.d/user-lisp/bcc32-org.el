@@ -290,7 +290,10 @@ With numeric prefix argument ARG, bump the counter ARG times."
 
 ;;;###autoload
 (defun bcc32-org-move-example-block-to-attachment (file)
-  "Move the contents of the example block at point to FILE, so it can be attached to another node."
+  "Move the contents of the example or source block at point to FILE.
+
+This command is intended to be used so that the contents can be attached
+to another node instead of inline in the org file."
   (interactive "FFile name:")
   (let ((elt (org-element-at-point)))
     (unless (org-element-type-p elt 'example-block)
