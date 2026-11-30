@@ -7,8 +7,7 @@ IMAPAccount fastmail
 Host imap.fastmail.com
 TLSType IMAPS
 User z@bcc32.com
-PassCmd "cat ~/src/dotfiles-private/offlineimap/password.txt"
-# TODO separate password file
+PassCmd "cat ~/src/dotfiles-private/isync/password"
 
 IMAPStore remote-fastmail
 Account fastmail
