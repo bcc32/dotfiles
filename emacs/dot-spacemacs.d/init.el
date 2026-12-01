@@ -166,6 +166,7 @@ This function should only modify configuration layer settings."
      lua
      markdown
      (ocaml :variables
+            ocaml-backend 'eglot
             ocaml-format-on-save t)
      ;; perl5
      (python :variables
