@@ -253,10 +253,6 @@ This function should only modify configuration layer settings."
      olivetti
      typewriter
 
-     (bcc32-private
-      :location (recipe :fetcher file
-                        :path "~/src/dotfiles-private/Emacs"))
-
      (wl :location (recipe :fetcher github
                            :repo "bcc32/watch-later")))
 
