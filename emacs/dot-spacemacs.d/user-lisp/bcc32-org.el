@@ -104,10 +104,11 @@ repos are clean, so the resulting diff contains only the sort."
                    (signal (car e) (cadr e)))))))
     (save-excursion
       (dolist (buf (org-buffer-list 'agenda))
-        (set-buffer buf)
-        (goto-char (point-min))
-        (sort-if-nonempty)
-        (org-map-entries #'sort-if-nonempty t nil))))
+        (with-current-buffer buf
+          (unless buffer-read-only
+            (goto-char (point-min))
+            (sort-if-nonempty)
+            (org-map-entries #'sort-if-nonempty t nil))))))
   (org-refile-cache-clear))
 
 (defun bcc32-org--auto-ingest-init-org-hook ()
