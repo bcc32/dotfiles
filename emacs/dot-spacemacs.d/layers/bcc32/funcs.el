@@ -6,31 +6,7 @@
 
 ;;; Code:
 
-(defun bcc32-declare-function (function)
-  (interactive
-   (list
-    (intern (completing-read "Function: " obarray #'fboundp t nil nil (thing-at-point 'symbol)))))
-  (let ((declaration (pp-to-string `(declare-function ,function
-                                                      ,(file-name-base (symbol-file function 'defun))
-                                                      ,(help-function-arglist function 'preserve-names)))))
-    (save-excursion
-      (goto-char (point-min))
-      (while (pcase (read (current-buffer)) (`(require . ,_) t)))
-      (backward-sexp)
-      (message "%s" declaration)
-      (insert declaration)
-      (recursive-edit))))
 
-(defun bcc32-hard-disable-command ()
-  "Raise an error and educate the user not to press those keys.
-
-The error message contains whatever keys were used to invoke the
-current command, so you can simply bind a key to this command and
-it will display the right message, e.g.:
-
-\(bind-key \"<f1>\" #\\='bcc32-hard-disable-command)"
-  (interactive)
-  (user-error "Do not use %s" (key-description (this-command-keys))))
 
 (defun bcc32-kill-ring-save-refill-for-web (beg end)
   "Copy the region BEG to END to the kill ring, refilling the text for web use.
