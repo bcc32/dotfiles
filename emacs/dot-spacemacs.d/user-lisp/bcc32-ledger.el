@@ -1,4 +1,9 @@
-;;; funcs.el --- Commands and functions for bcc32-ledger layer  -*- lexical-binding: t; -*-
+;;; bcc32-ledger.el --- Personal commands for ledger buffers  -*- lexical-binding: t; -*-
+
+;; Copyright (C) 2026  Aaron L. Zeng
+
+;; Author: Aaron L. Zeng <z@bcc32.com>
+;; Keywords: languages, local
 
 ;;; Commentary:
 
@@ -6,37 +11,15 @@
 
 ;;; Code:
 
-(require 'thunk)
-
-(defvar ledger-commoditized-amount-regexp)
-(defvar ledger-iso-date-regexp)
-(defvar ledger-iterate-regexp)
-(defvar ledger-post-line-regexp)
-(defvar ledger-reconcile-default-commodity)
-(defvar ledger-regex-iterate-group-code)
-(defvar ledger-regex-iterate-group-payee)
-(defvar ledger-regex-xact-line-group-code)
-(defvar ledger-xact-line-regexp)
-
-(declare-function ledger-navigate-beginning-of-xact "ledger-navigate")
-(declare-function ledger-navigate-end-of-xact       "ledger-navigate")
-(declare-function ledger-next-account               "ledger-post")
-(declare-function ledger-next-amount                "ledger-post")
-(declare-function ledger-post-align-xact            "ledger-post")
-(declare-function ledger-regex-iterate-code         "ledger-regex" t t)
-(declare-function ledger-remove-effective-date      "ledger-mode")
-(declare-function ledger-toggle-current             "ledger-state")
-(declare-function ledger-toggle-current-posting     "ledger-state")
+(require 'ledger-regex)
 
 (defconst bcc32--ledger-posting-effective-date-regexp
-  (thunk-delay (rx ";" (one-or-more space) "[=" (group (regexp ledger-iso-date-regexp)) "]"))
-  "Matches a comment containing an effective date for a posting.
-
-This regexp is defined as a lazy thunk, so `thunk-force' must be
-used to actually use it.")
+  (rx ";" (one-or-more space) "[=" (group (regexp ledger-iso-date-regexp)) "]")
+  "Matches a comment containing an effective date for a posting.")
 
 ;; TODO: This should use a file specifying some regexps like
 ;; `bcc32-ledger-accounts-exclude-function' does.
+;;;###autoload
 (defun bcc32-ledger-should-insert-effective-date ()
   "Return non-nil if an effective date is required for this posting."
   (let ((end (save-excursion (ledger-navigate-end-of-xact)))
@@ -58,6 +41,7 @@ used to actually use it.")
              (seq-some (lambda (account) (string-match-p (rx bos "Income:Work:") account))
                        xact-accounts)))))
 
+;;;###autoload
 (defun bcc32-ledger-fill-in-default-commodity ()
   "Add the default commodity to each posting if none is specified.
 
@@ -73,13 +57,14 @@ Prefix commodity symbols are not implemented."
           (insert " " ledger-reconcile-default-commodity)))))
   (ledger-post-align-xact (point)))
 
+;;;###autoload
 (defun bcc32-ledger-promote-effective-date ()
   "Move the effective date for a posting in this transaction to the transaction.
 
 Error if there are multiple postings in this transaction with
 effective dates."
   (interactive)
-  (let ((effective-date (thunk-force bcc32--ledger-posting-effective-date-regexp))
+  (let ((effective-date bcc32--ledger-posting-effective-date-regexp)
         (end (ledger-navigate-end-of-xact)))
     (ledger-navigate-beginning-of-xact)
     (unless (re-search-forward effective-date end t)
@@ -93,6 +78,7 @@ effective dates."
       (insert "=" effective-date)
       (ledger-toggle-current))))
 
+;;;###autoload
 (defun bcc32-ledger-yank-code ()
   "Insert a code for the current transaction from the kill ring."
   (interactive)
@@ -135,6 +121,7 @@ recompute it."
               (rx-to-string
                `(or ,@(mapcar (lambda (r) `(regexp ,r)) regexps)))))))
 
+;;;###autoload
 (defun bcc32-ledger-accounts-exclude-function (account)
   "Setting for `ledger-accounts-exclude-function'.
 
@@ -143,6 +130,7 @@ Return non-nil if ACCOUNT should be omitted from completion."
   (string-match-p bcc32-ledger--excluded-accounts-regexp (car account)))
 
 ;; TODO: upstream this and make it a defcustom
+;;;###autoload
 (defun bcc32-ledger-reset-xact-state ()
   "Remove effective dates and states from this xact."
   (interactive)
@@ -180,6 +168,7 @@ Return non-nil if ACCOUNT should be omitted from completion."
         (while (re-search-forward regexp nil t)
           (delete-region (match-beginning 0) (match-end 0)))))))
 
+;;;###autoload
 (defun bcc32-ledger-append-adjustments-null-posting ()
   "Append a null Adjustments posting to the xact at point."
   (interactive)
@@ -192,4 +181,5 @@ Return non-nil if ACCOUNT should be omitted from completion."
       (newline-and-indent)
       (insert "Equity:Adjustments"))))
 
-;;; funcs.el ends here
+(provide 'bcc32-ledger)
+;;; bcc32-ledger.el ends here
