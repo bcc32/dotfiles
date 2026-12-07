@@ -1,4 +1,4 @@
-;;; bcc32.el --- Miscellaneous commands for Elisp development  -*- lexical-binding: t; -*-
+;;; bcc32-elisp.el --- Miscellaneous commands for Elisp development  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2024  Aaron Zeng
 
@@ -91,5 +91,5 @@ it will display the right message, e.g.:
   (interactive)
   (user-error "Do not use %s" (key-description (this-command-keys))))
 
-(provide 'bcc32)
-;;; bcc32.el ends here
+(provide 'bcc32-elisp)
+;;; bcc32-elisp.el ends here
