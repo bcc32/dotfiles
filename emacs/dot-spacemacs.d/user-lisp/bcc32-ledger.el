@@ -164,9 +164,8 @@ Return non-nil if ACCOUNT should be omitted from completion."
 
       ;; FIXME: This doesn't work for things like "[2024-03-01=2024-03-02]"
       ;; Remove effective dates specified in comments
-      (let ((regexp (thunk-force bcc32--ledger-posting-effective-date-regexp)))
-        (while (re-search-forward regexp nil t)
-          (delete-region (match-beginning 0) (match-end 0)))))))
+      (while (re-search-forward bcc32--ledger-posting-effective-date-regexp nil t)
+        (delete-region (match-beginning 0) (match-end 0))))))
 
 ;;;###autoload
 (defun bcc32-ledger-append-adjustments-null-posting ()
